@@ -1,21 +1,11 @@
 using MongoDB.Bson;
 using MongoDB.Driver;
-using Microsoft.Extensions.Options;
-using TwitchClipService.Configurations;
 
 namespace TwitchClipService.Repositories
 {
-    public class ClipIndexManager
+    public class ClipIndexManager(MongoClientProvider mongoProvider)
     {
-        private readonly IMongoCollection<BsonDocument> _clipsCollection;
-
-        public ClipIndexManager(IOptions<MongoConfig> mongoConfig)
-        {
-            var _mongoConfig = mongoConfig.Value;
-            var client      = new MongoClient(_mongoConfig.ConnectionString);
-            var db          = client.GetDatabase(_mongoConfig.DatabaseName);
-            _clipsCollection = db.GetCollection<BsonDocument>(_mongoConfig.CollectionName);
-        }
+    private readonly IMongoCollection<BsonDocument> _clipsCollection = mongoProvider.BsonClipsCollection;
 
         public async Task EnsureCreatedAtIndexAsync()
         {
