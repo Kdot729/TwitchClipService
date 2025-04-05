@@ -2,23 +2,42 @@ using TwitchClipService.Configurations;
 using TwitchClipService.Repositories;
 using TwitchClipService.Services;
 
-var builder = WebApplication.CreateBuilder(args);
+namespace TwitchClipService
+{
+    public class Program
+    {
+        public static async Task Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.Configure<MongoConfig>(builder.Configuration.GetSection("MongoConfig"));
-builder.Services.Configure<TwitchConfig>(builder.Configuration.GetSection("TwitchConfig"));
-builder.Services.Configure<FileConfig>(builder.Configuration.GetSection("FileConfig"));
+            builder.Services.Configure<MongoConfig>(builder.Configuration.GetSection("MongoConfig"));
+            builder.Services.Configure<TwitchConfig>(builder.Configuration.GetSection("TwitchConfig"));
+            builder.Services.Configure<FileConfig>(builder.Configuration.GetSection("FileConfig"));
 
-builder.Services.AddSingleton<MongoClientProvider>();
+            builder.Services.AddSingleton<MongoClientProvider>();
+            builder.Services.AddSingleton<ClipIndexManager>();
 
-builder.Services.AddHttpClient();
-builder.Services.AddScoped<TwitchAuthTokenRetriever>();
-builder.Services.AddScoped<ClipFileReader>();
-builder.Services.AddScoped<TwitchClipRetriever>();
-builder.Services.AddScoped<ClipInsertion>();
-builder.Services.AddControllers();
+            builder.Services.AddHttpClient();
+            builder.Services.AddScoped<TwitchAuthTokenRetriever>();
+            builder.Services.AddScoped<ClipFileReader>();
+            builder.Services.AddScoped<TwitchClipRetriever>();
+            builder.Services.AddScoped<ClipInsertion>();
 
-var app = builder.Build();
+            builder.Services.AddControllers();
 
-app.UseHttpsRedirection();
-app.MapControllers();
-app.Run();
+            var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var indexer = scope.ServiceProvider
+                                   .GetRequiredService<ClipIndexManager>();
+                await indexer.EnsureCreatedAtIndexAsync();
+            }
+
+            app.UseHttpsRedirection();
+            app.MapControllers();
+
+            await app.RunAsync();
+        }
+    }
+}
