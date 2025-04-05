@@ -8,11 +8,11 @@ namespace TwitchClipService.Shared
     {
         [BsonElement("url")]
         [JsonPropertyName("url")]
-        public string Url { get; set; } = string.Empty;
+        public required string Url { get; set; }
 
         [BsonElement("embed_url")]
         [JsonPropertyName("embed_url")]
-        public string EmbedUrl { get; set; } = string.Empty;
+        public required string EmbedUrl { get; set; }
 
         [BsonElement("broadcaster_id")]
         [JsonPropertyName("broadcaster_id")]
@@ -20,7 +20,7 @@ namespace TwitchClipService.Shared
 
         [BsonElement("broadcaster_name")]
         [JsonPropertyName("broadcaster_name")]
-        public string BroadcasterName { get; set; } = string.Empty;
+        public required string BroadcasterName { get; set; }
 
         [BsonElement("creator_id")]
         [JsonPropertyName("creator_id")]
@@ -28,7 +28,7 @@ namespace TwitchClipService.Shared
 
         [BsonElement("creator_name")]
         [JsonPropertyName("creator_name")]
-        public string CreatorName { get; set; } = string.Empty;
+        public required string CreatorName { get; set; }
 
         [BsonElement("video_id")]
         [JsonPropertyName("video_id")]
@@ -40,11 +40,11 @@ namespace TwitchClipService.Shared
 
         [BsonElement("language")]
         [JsonPropertyName("language")]
-        public string Language { get; set; } = string.Empty;
+        public required string Language { get; set; }
 
         [BsonElement("title")]
         [JsonPropertyName("title")]
-        public string Title { get; set; } = string.Empty;
+        public required string Title { get; set; }
 
         [BsonElement("view_count")]
         [JsonPropertyName("view_count")]
@@ -53,11 +53,11 @@ namespace TwitchClipService.Shared
         [BsonElement("created_at")]
         [JsonPropertyName("created_at")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
-        public DateTime CreatedAt { get; set; }
+        public required DateTime CreatedAt { get; set; }
 
         [BsonElement("thumbnail_url")]
         [JsonPropertyName("thumbnail_url")]
-        public string ThumbnailUrl { get; set; } = string.Empty;
+        public required string ThumbnailUrl { get; set; }
 
         [BsonElement("duration")]
         [JsonPropertyName("duration")]

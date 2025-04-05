@@ -5,6 +5,6 @@ namespace TwitchClipService.DTOs
     public class AccessTokenDTO
     {
         [JsonPropertyName("access_token")]
-        public string AccessToken { get; set; } = string.Empty;
+        public required string AccessToken { get; set; }
     }
 }

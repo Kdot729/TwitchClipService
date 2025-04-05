@@ -10,11 +10,11 @@ namespace TwitchClipService.Models
         // Default document _id
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
-        public string Id { get; set; } = string.Empty;
+        public required string Id { get; set; }
 
         // Twitch clip id
         [BsonElement("twitchId")]
         [JsonPropertyName("twitchId")]
-        public string TwitchId { get; set; } = string.Empty;
+        public required string TwitchId { get; set; }
     }
 }

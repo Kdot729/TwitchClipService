@@ -9,6 +9,6 @@ namespace TwitchClipService.DTOs
     {
         [BsonElement("id")]
         [JsonPropertyName("id")]
-        public string Id { get; set; } = string.Empty;
+        public required string Id { get; set; }
     }
 }
