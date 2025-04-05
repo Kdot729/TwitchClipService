@@ -4,7 +4,7 @@ namespace TwitchClipService.DTOs
 {
     public class PaginationDTO
     {
-        [JsonPropertyName("cursor")]
-        public string Cursor { get; set; } = string.Empty;
+        [JsonPropertyName("pagination")]
+        public Dictionary<string, object>? Pagination { get; set; }
     }
 }
