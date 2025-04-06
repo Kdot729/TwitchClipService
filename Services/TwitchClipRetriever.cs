@@ -1,8 +1,9 @@
 using System.Net.Http.Headers;
 using Microsoft.Extensions.Options;
-using TwitchClipService.Configurations;
+using Twitch.Shared.Configurations;
+using Twitch.Shared.Services;
+using Twitch.Shared.Utilities;
 using TwitchClipService.DTOs;
-using TwitchClipService.Utilities;
 
 namespace TwitchClipService.Services
 {

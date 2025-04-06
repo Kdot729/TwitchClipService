@@ -1,3 +1,6 @@
+using Twitch.Shared.Configurations;
+using Twitch.Shared.Repositories;
+using Twitch.Shared.Services;
 using TwitchClipService.Configurations;
 using TwitchClipService.Repositories;
 using TwitchClipService.Services;
