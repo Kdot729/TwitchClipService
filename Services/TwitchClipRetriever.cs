@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 using Twitch.Shared.Configurations;
 using Twitch.Shared.Services;
 using Twitch.Shared.Utilities;
-using TwitchClipService.DTOs;
+using TwitchClipService.Dtos;
 
 namespace TwitchClipService.Services
 {
@@ -13,7 +13,7 @@ namespace TwitchClipService.Services
         private readonly TwitchAuthTokenRetriever _twitchAuthTokenRetriever = twitchAuthTokenRetriever;
         private readonly TwitchConfig _twitchConfig = twitchConfig.Value;
 
-        public async Task<List<ClipDTO>> GetClipInfoAsync(string clipId)
+        public async Task<List<ClipDto>> GetClipInfoAsync(string clipId)
         {
             var token = await _twitchAuthTokenRetriever.GetAccessTokenAsync();
 
@@ -29,7 +29,7 @@ namespace TwitchClipService.Services
                 throw new Exception($"Failed to retrieve clip info. Error: {error}");
             }
 
-            var twitchClipResponse = await JsonSerializerUtility.DeserializeAsync<ClipsDTO>(response.Content);
+            var twitchClipResponse = await JsonSerializerUtility.DeserializeAsync<ClipsDto>(response.Content);
 
 
             if (twitchClipResponse?.Data == null || !twitchClipResponse.Data.Any())

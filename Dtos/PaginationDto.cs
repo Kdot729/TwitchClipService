@@ -1,8 +1,8 @@
 using System.Text.Json.Serialization;
 
-namespace TwitchClipService.DTOs
+namespace TwitchClipService.Dtos
 {
-    public class PaginationDTO
+    public class PaginationDto
     {
         [JsonPropertyName("pagination")]
         public Dictionary<string, object>? Pagination { get; set; }

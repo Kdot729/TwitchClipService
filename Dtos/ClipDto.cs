@@ -3,9 +3,9 @@ using MongoDB.Bson.Serialization.Attributes;
 using System.Text.Json.Serialization;
 using TwitchClipService.Shared;
 
-namespace TwitchClipService.DTOs
+namespace TwitchClipService.Dtos
 {
-    public class ClipDTO: ClipBase
+    public class ClipDto: ClipBase
     {
         [BsonElement("id")]
         [JsonPropertyName("id")]
