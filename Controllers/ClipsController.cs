@@ -7,12 +7,14 @@ namespace TwitchClipService.Controllers
     [ApiController]
     [Route("api/twitch")]
     public class ClipsController(TwitchClipRetriever twitchClipRetriever,
-    ClipInsertion clipInsertion, ClipFileReader clipFileReader): ControllerBase
+    ClipInsertion clipInsertion, ClipFileReader clipFileReader, BroadcasterClipRepository broadcasterClipRepository): ControllerBase
     {
         private readonly TwitchClipRetriever _twitchClipRetriever = twitchClipRetriever;
         private readonly ClipInsertion _clipInsertion = clipInsertion;
 
         private readonly ClipFileReader _clipFileReader = clipFileReader;
+
+        private readonly BroadcasterClipRepository _broadcasterClipRepository = broadcasterClipRepository;
 
         [HttpGet("[controller]/import")]
         public async Task<IActionResult> ImportClips()
@@ -41,6 +43,17 @@ namespace TwitchClipService.Controllers
             {
                 return StatusCode(500, error.Message);
             }
+        }
+
+        [HttpGet("broadcaster-id/{broadcasterName}")]
+        public async Task<IActionResult> GetBroadcasterId(string broadcasterName)
+        {
+            var result = await _broadcasterClipRepository.GetBroadcasterIdAsync(broadcasterName);
+
+            if (result == null)
+                return NotFound($"No broadcaster_id found for broadcaster_name: {broadcasterName}");
+
+            return Ok(result);
         }
     }
 }
