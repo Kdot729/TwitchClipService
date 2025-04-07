@@ -7,7 +7,6 @@ namespace TwitchClipService.Dtos
 {
     public class ClipDto: ClipBase
     {
-        [BsonElement("id")]
         [JsonPropertyName("id")]
         public required string Id { get; set; }
     }
