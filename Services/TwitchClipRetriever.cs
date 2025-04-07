@@ -1,6 +1,7 @@
 using System.Net.Http.Headers;
 using Microsoft.Extensions.Options;
 using Twitch.Shared.Configurations;
+using Twitch.Shared.Dtos;
 using Twitch.Shared.Services;
 using Twitch.Shared.Utilities;
 using TwitchClipService.Dtos;
@@ -29,7 +30,7 @@ namespace TwitchClipService.Services
                 throw new Exception($"Failed to retrieve clip info. Error: {error}");
             }
 
-            var twitchClipResponse = await JsonSerializerUtility.DeserializeAsync<ClipsDto>(response.Content);
+            var twitchClipResponse = await JsonSerializerUtility.DeserializeAsync<TwitchResponseDto<ClipDto>>(response.Content);
 
 
             if (twitchClipResponse?.Data == null || !twitchClipResponse.Data.Any())
