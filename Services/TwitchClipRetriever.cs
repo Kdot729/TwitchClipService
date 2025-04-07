@@ -33,10 +33,10 @@ namespace TwitchClipService.Services
             var twitchClipResponse = await JsonSerializerUtility.DeserializeAsync<TwitchResponseDto<ClipDto>>(response.Content);
 
 
-            if (twitchClipResponse?.Data == null || !twitchClipResponse.Data.Any())
+            if (twitchClipResponse == null || twitchClipResponse.Data == null)
                 throw new Exception("No clip information found.");
 
-            return twitchClipResponse.Data.ToList();
+            return twitchClipResponse.Data;
         }
     }
 }
