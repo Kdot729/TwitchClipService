@@ -1,6 +1,7 @@
 using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
 using Twitch.Shared.Services;
+using Twitch.Shared.Utilities;
 using TwitchClipService.Configurations;
 using TwitchClipService.Repositories;
 using TwitchClipService.Services;
@@ -23,6 +24,7 @@ namespace TwitchClipService
             builder.Services.AddHttpClient();
             builder.Services.AddScoped<TwitchAuthTokenRetriever>();
             builder.Services.AddScoped<ClipFileReader>();
+            builder.Services.AddScoped<TwitchRequestBuilder>();
             builder.Services.AddScoped<TwitchClipRetriever>();
             builder.Services.AddScoped<ClipInsertion>();
             builder.Services.AddScoped<BroadcasterClipRepository>();

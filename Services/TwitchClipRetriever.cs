@@ -1,26 +1,17 @@
-using System.Net.Http.Headers;
-using Microsoft.Extensions.Options;
-using Twitch.Shared.Configurations;
 using Twitch.Shared.Dtos;
-using Twitch.Shared.Services;
 using Twitch.Shared.Utilities;
 using TwitchClipService.Dtos;
 
 namespace TwitchClipService.Services
 {
-    public class TwitchClipRetriever(IHttpClientFactory httpClientFactory, TwitchAuthTokenRetriever twitchAuthTokenRetriever, IOptions<TwitchConfig> twitchConfig)
+    public class TwitchClipRetriever(IHttpClientFactory httpClientFactory, TwitchRequestBuilder twitchRequestBuilder)
     {
         private readonly HttpClient _httpClient = httpClientFactory.CreateClient();
-        private readonly TwitchAuthTokenRetriever _twitchAuthTokenRetriever = twitchAuthTokenRetriever;
-        private readonly TwitchConfig _twitchConfig = twitchConfig.Value;
+        private readonly TwitchRequestBuilder _twitchRequestBuilder = twitchRequestBuilder;
 
         public async Task<List<ClipDto>> GetClipInfoAsync(string clipId)
         {
-            var token = await _twitchAuthTokenRetriever.GetAccessTokenAsync();
-
-            var request = new HttpRequestMessage(HttpMethod.Get, $"{_twitchConfig.TwitchApiBaseUrl}/clips?id={clipId}");
-            request.Headers.Add("Client-Id", _twitchConfig.ClientId);
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var request = await _twitchRequestBuilder.CreateRequestAsync(HttpMethod.Get, $"clips?id={clipId}");
 
             var response = await _httpClient.SendAsync(request);
 
@@ -31,7 +22,6 @@ namespace TwitchClipService.Services
             }
 
             var twitchClipResponse = await JsonSerializerUtility.DeserializeAsync<TwitchResponseDto<ClipDto>>(response.Content);
-
 
             if (twitchClipResponse == null || twitchClipResponse.Data == null)
                 throw new Exception("No clip information found.");
