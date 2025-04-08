@@ -1,9 +1,9 @@
 using MongoDB.Bson;
 using MongoDB.Driver;
 using Microsoft.Extensions.Options;
-using TwitchClipService.Dtos;
 using Twitch.Shared.Repositories;
 using Twitch.Shared.Configurations;
+using Twitch.Shared.Dtos;
 
 namespace TwitchClipService.Repositories
 {
