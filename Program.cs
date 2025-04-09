@@ -19,7 +19,7 @@ namespace TwitchClipService
             builder.Services.Configure<FileConfig>(builder.Configuration.GetSection("FileConfig"));
 
             builder.Services.AddSingleton<MongoClientProvider>();
-            builder.Services.AddSingleton<ClipIndexManager>();
+            builder.Services.AddSingleton<CreatedAtIndexManager>();
 
             builder.Services.AddHttpClient();
             builder.Services.AddScoped<TwitchAuthTokenRetriever>();
@@ -36,7 +36,7 @@ namespace TwitchClipService
             using (var scope = app.Services.CreateScope())
             {
                 var indexer = scope.ServiceProvider
-                                   .GetRequiredService<ClipIndexManager>();
+                                   .GetRequiredService<CreatedAtIndexManager>();
                 await indexer.EnsureCreatedAtIndexAsync();
             }
 
