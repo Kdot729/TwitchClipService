@@ -13,8 +13,8 @@ namespace TwitchClipService.Models
         public string? Id { get; set; }
 
         // Twitch clip id
-        [BsonElement("twitchId")]
-        [JsonPropertyName("twitchId")]
-        public required string TwitchId { get; set; }
+        [BsonElement("clip_id")]
+        [JsonPropertyName("clip_id")]
+        public required string ClipId { get; set; }
     }
 }

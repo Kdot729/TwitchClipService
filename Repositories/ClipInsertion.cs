@@ -16,7 +16,7 @@ namespace TwitchClipService.Repositories
             var model = new ClipModel
             {
                 // Leave Id unset so Mongo generates its own ObjectId
-                TwitchId       = dto.Id,
+                ClipId         = dto.Id,
                 Url            = dto.Url,
                 EmbedUrl       = dto.EmbedUrl,
                 BroadcasterId  = dto.BroadcasterId,
