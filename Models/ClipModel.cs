@@ -1,11 +1,11 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
-using System.Text.Json.Serialization;
-using TwitchClipService.Shared;
+using TwitchClipService.Entities;
+using TwitchClipService.Interfaces;
 
 namespace TwitchClipService.Models
 {
-    public class ClipModel: ClipBase
+    public class ClipModel: ClipEntity, IHasClipId
     {
         // Default document _id
         [BsonId]
@@ -14,7 +14,6 @@ namespace TwitchClipService.Models
 
         // Twitch clip id
         [BsonElement("clip_id")]
-        [JsonPropertyName("clip_id")]
         public required string ClipId { get; set; }
     }
 }
