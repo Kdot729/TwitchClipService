@@ -1,7 +1,7 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
+using Twitch.Shared.Interfaces;
 using TwitchClipService.Entities;
-using TwitchClipService.Interfaces;
 
 namespace TwitchClipService.Models
 {

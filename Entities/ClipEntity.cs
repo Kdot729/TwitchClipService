@@ -1,6 +1,7 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using System.Text.Json.Serialization;
+using Twitch.Shared.Entities;
 
 namespace TwitchClipService.Entities
 {
