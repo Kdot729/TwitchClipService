@@ -46,7 +46,7 @@ namespace TwitchClipService.Controllers
             }
         }
 
-        [HttpGet("broadcaster-id/{broadcasterName}")]
+        [HttpGet("broadcaster-name/{broadcasterName}")]
         public async Task<IActionResult> GetBroadcasterId(string broadcasterName)
         {
             var result = await _broadcasterClipRepository.GetBroadcasterIdAsync(broadcasterName);
