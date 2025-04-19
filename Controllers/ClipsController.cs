@@ -7,7 +7,7 @@ namespace TwitchClipService.Controllers
     [ApiController]
     [Route("api/twitch")]
     public class ClipsController(TwitchClipRetriever twitchClipRetriever,
-    ClipInsertion clipInsertion, ClipFileReader clipFileReader, BroadcasterClipRepository broadcasterClipRepository, VodSegmentRepository vodSegmentRepository): ControllerBase
+    ClipInsertion clipInsertion, ClipFileReader clipFileReader, BroadcasterClipRepository broadcasterClipRepository, VodSegmentRepository vodSegmentRepository, VodSegmentRetriever vodSegmentRetriever): ControllerBase
     {
         private readonly TwitchClipRetriever _twitchClipRetriever = twitchClipRetriever;
         private readonly ClipInsertion _clipInsertion = clipInsertion;
@@ -16,6 +16,7 @@ namespace TwitchClipService.Controllers
 
         private readonly BroadcasterClipRepository _broadcasterClipRepository = broadcasterClipRepository;
         private readonly VodSegmentRepository _vodSegmentRepository = vodSegmentRepository;
+        private readonly VodSegmentRetriever _vodSegmentRetriever = vodSegmentRetriever;
 
         [HttpGet("[controller]/import")]
         public async Task<IActionResult> ImportClips()
@@ -68,6 +69,22 @@ namespace TwitchClipService.Controllers
             }
 
             return Ok(vodSegmentDto);
+        }
+
+        [HttpGet("vod-segments")]
+        public async Task<IActionResult> GetVodSegments(
+            [FromQuery] string broadcasterName,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 20)
+        {
+            var vodSegmentsDtos = await _vodSegmentRetriever.GetVodSegmentsPaginatedAsync(broadcasterName, page, pageSize);
+
+            if (vodSegmentsDtos == null)
+            {
+                return NotFound("No VOD segments found.");
+            }
+
+            return Ok(vodSegmentsDtos);
         }
     }
 }
