@@ -29,6 +29,7 @@ namespace TwitchClipService
             builder.Services.AddScoped<TwitchClipRetriever>();
             builder.Services.AddScoped<ClipInsertion>();
             builder.Services.AddScoped<BroadcasterClipRepository>();
+            builder.Services.AddScoped<VodSegmentRetriever>();
             builder.Services.AddScoped<VodSegmentRepository>();
 
             builder.Services.AddControllers();
