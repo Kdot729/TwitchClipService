@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Twitch.Shared.Controllers;
 using TwitchClipService.Dtos;
+using TwitchClipService.Models;
 using TwitchClipService.Repositories;
 using TwitchClipService.Services;
+using TwitchClipService.Utilities;
 
 namespace TwitchClipService.Controllers
 {
@@ -23,11 +25,13 @@ namespace TwitchClipService.Controllers
 
                 foreach (string clipId in clipIds)
                 {
-                    List<ClipDto> clips = await _twitchClipRetriever.GetClipInfoAsync(clipId);
+                    List<ClipDto> clipDtos = await _twitchClipRetriever.GetClipInfoAsync(clipId);
 
-                    foreach (ClipDto clip in clips)
+                    foreach (ClipDto clipDto in clipDtos)
                     {
-                        if (await _clipInsertion.InsertClipAsync(clip))
+                        ClipModel clipModel = ClipMapper.DtoToModel(clipDto);
+
+                        if (await _clipInsertion.InsertClipAsync(clipModel))
                             anyClipsInserted = true;
                     }
                 }
