@@ -19,17 +19,20 @@ namespace TwitchClipService.Controllers
             {
                 List<string> clipIds = _clipFileReader.GetClipIdsFromDirectory();
 
-                foreach (var clipId in clipIds)
+                bool anyClipsInserted = false;
+
+                foreach (string clipId in clipIds)
                 {
                     List<ClipDto> clips = await _twitchClipRetriever.GetClipInfoAsync(clipId);
 
-                    foreach (var clip in clips)
+                    foreach (ClipDto clip in clips)
                     {
-                        await _clipInsertion.InsertClipAsync(clip);
+                        if (await _clipInsertion.InsertClipAsync(clip))
+                            anyClipsInserted = true;
                     }
                 }
 
-                return Ok("Clips imported and inserted into MongoDB successfully.");
+                return Ok(anyClipsInserted ? "Clips successfully inserted." : "Clips were already present.");
             }
 
             catch (DirectoryNotFoundException error)
