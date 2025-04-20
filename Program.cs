@@ -21,6 +21,7 @@ namespace TwitchClipService
 
             builder.Services.AddSingleton<MongoClientProvider>();
             builder.Services.AddSingleton<CreatedAtIndexManager<ClipModel>>();
+            builder.Services.AddSingleton<DocumentExistenceChecker<ClipModel>>();
 
             builder.Services.AddHttpClient();
             builder.Services.AddScoped<TwitchAuthTokenRetriever>();
