@@ -41,7 +41,7 @@ namespace TwitchClipService
             {
                 var indexer = scope.ServiceProvider
                                    .GetRequiredService<CreatedAtIndexManager<ClipModel>>();
-                await indexer.EnsureCreatedAtIndexAsync();
+                await indexer.EnsureCreatedAtIndexAsync("created_at", "createdAt_index");
             }
 
             app.UseHttpsRedirection();
