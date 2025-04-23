@@ -4,7 +4,7 @@ using Twitch.Shared.Repositories;
 using Twitch.Shared.Configurations;
 using TwitchClipService.Models;
 using Twitch.Shared.Dtos;
-using TwitchClipService.Utilities;
+using Twitch.Shared.Utilities;
 
 namespace TwitchClipService.Repositories
 {
