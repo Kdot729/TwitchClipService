@@ -2,6 +2,7 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using System.Text.Json.Serialization;
 using Twitch.Shared.Entities;
+using Twitch.Shared.Utilities.TypeConverter;
 
 namespace TwitchClipService.Entities
 {
@@ -33,7 +34,8 @@ namespace TwitchClipService.Entities
 
         [BsonElement("game_id")]
         [JsonPropertyName("game_id")]
-        public int GameId { get; set; }
+        [JsonConverter(typeof(StringToNullableIntConverter))]
+        public int? GameId { get; set; }
 
         [BsonElement("language")]
         [JsonPropertyName("language")]
